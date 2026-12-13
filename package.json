@@ -1,0 +1,7 @@
+{
+  "name": "pdfstudio-portal-prototype",
+  "private": true, "version":"0.1.0",
+  "scripts":{"build":"node build.cjs","test":"node test.cjs"},
+  "dependencies":{"pdf-lib":"1.17.1","pdfjs-dist":"5.6.205"},
+  "devDependencies":{"@napi-rs/canvas":"0.1.100"}
+}
