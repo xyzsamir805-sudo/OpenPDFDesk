@@ -31,5 +31,13 @@ fs.writeFileSync('NOTICE.txt',notices)
 const pdfjs=name=>fs.readFileSync(path.join(base,'legacy','build',name+'.min.mjs')).toString('base64')
 const scripts=[bundle,'const viewerCode="'+pdfjs('pdf')+'",workerCode="'+pdfjs('pdf.worker')+'";',read('engine.js'),read('app.js')]
 const html=read('shell.html').replace('<!--code-->',()=>scripts.map(s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'</script>').join('\n')).replace('<!--notices-->',()=>notices.replaceAll('&','&amp;').replaceAll('<','&lt;'))
-fs.writeFileSync('PDFStudio.html',html)
+fs.writeFileSync('index.html',html)
 console.log('Built',html.length,'characters,',modules.size,'modules.')
+// Existing project links should keep working after the move to the homepage.
+fs.writeFileSync('PDFStudio.html',`<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0; url=./index.html">
+<title>OpenPDFDesk</title></head>
+<body><p><a href="./index.html">Open OpenPDFDesk</a></p></body></html>
+`)

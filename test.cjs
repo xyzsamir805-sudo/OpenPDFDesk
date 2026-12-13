@@ -4,7 +4,16 @@ const {readFileSync}=require('node:fs')
 const {runInThisContext:run}=require('node:vm')
 const drawing=require('@napi-rs/canvas')
 for(const k of ['DOMMatrix','ImageData','Path2D'])globalThis[k]=drawing[k]
-const scripts=readFileSync('PDFStudio.html','utf8').split('<script>').slice(1).map(s=>s.split('</script>')[0])
+const pageHTML=readFileSync('index.html','utf8')
+assert.match(pageHTML,/<title>OpenPDFDesk/)
+assert.doesNotMatch(pageHTML,/PDFStudio/)
+assert.match(readFileSync('PDFStudio.html','utf8'),/http-equiv="refresh" content="0; url=\.\/index\.html"/)
+const ui=readFileSync('app.js','utf8')
+for (const [,id] of ui.matchAll(/\$\('([a-zA-Z]+)'\)/g)){
+  assert.ok(pageHTML.includes('id="'+id+'"'), 'Missing UI element '+id)
+}
+console.log('Passed homepage title, controls and old URL checks.')
+const scripts=pageHTML.split('<script>').slice(1).map(s=>s.split('</script>')[0])
 assert.equal(scripts.length,4)
 scripts.slice(0,3).forEach(code=>run(code))
 new (require('node:vm').Script)(scripts[3])

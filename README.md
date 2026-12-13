@@ -1,31 +1,39 @@
-# PDFStudio · Upload preparation
+# OpenPDFDesk
 
-A local tool for assembling a PDF under a portal's file-size and page-count limits. This independent prototype uses a temporary name. Choose a distinct name before public release.
+[Open the app](https://xyzsamir805-sudo.github.io/OpenPDFDesk/) · [Report an issue](https://github.com/xyzsamir805-sudo/OpenPDFDesk/issues)
 
-## Run locally
+Combine PDFs and images into a single file that fits an upload form. Set a size or page limit, check the final byte count and preview the result before downloading. Document processing runs in your browser.
 
-Download PDFStudio.html and open it in a current desktop Chrome or Edge browser. The HTML contains the JavaScript and PDF libraries. There is no server, account or external download at runtime.
+## Try it in a minute
 
-1. Choose **Try a sample** or add ordinary PDFs, JPEGs or PNGs. Each input can be up to 30 MB. The workspace accepts up to 30 pages total.
-2. Use the arrows to reorder, rotate pages or remove unwanted ones. Selecting a subset extracts those pages. Click a thumbnail for a larger preview.
-3. Enter the upload limit in decimal KB or MB. Optionally set the maximum number of pages.
-4. Choose **Prepare PDF**. Check the exact output size and preview the finished pages. If the file is too large, enable image compression and prepare it again.
-5. Zoom in on small print, stamps and numbers before downloading. Keep your originals.
+1. Select **Try a sample** to load a fictional three-page PDF.
+2. Move the last page to the front. Tap a thumbnail for a larger view.
+3. Set **Maximum file size** to **500 KB** and press **Prepare PDF**.
+4. Select **Preview output** to check the order, then **Download PDF**.
 
-## What the size check means
+For offline use, download [index.html](https://github.com/xyzsamir805-sudo/OpenPDFDesk/raw/refs/heads/main/index.html) and open it in a current desktop browser. The single file includes the app and its PDF libraries. No account or API key is required.
 
-The tool compares the actual output byte count with your limit. It keeps an unmodified PDF intact if the original pages remain unchanged and fit the limit. Otherwise it first assembles the required pages. Optional image conversion tries decreasing resolution and JPEG quality. It stops at the first candidate within the limit or reports the smallest attempted result as over limit. A4 mode centres each page on a portrait sheet and always converts to images. The size and page checks cannot guarantee that a particular website will accept a file.
+## What you can do
 
-## Limits
+| Task | How it works |
+| --- | --- |
+| Combine scans and documents | Add PDF, PNG and JPEG files up to 30 MB each. The workspace accepts up to 30 pages. |
+| Extract pages | Keep only the pages you need, reorder them and rotate individual pages. |
+| Check an upload limit | Choose a preset or set a custom limit in decimal KB or MB. See the actual byte count before download. |
+| Reduce file size | Enable image compression. If the original is too large, the app tries progressively smaller images. It warns you when the limit is still out of reach. |
+| Standardise paper size | Fit each page to portrait A4 with margins where needed. This converts every page into an image. |
 
-- Use ordinary documents and scans. Editing or converting pages can lose form fields, signatures, bookmarks, links, annotations and accessibility information. Image conversion also removes text search and selection. Do not use it on signed or interactive documents.
-- Encrypted PDFs are unsupported. Some complex PDFs, uncommon fonts, colour profiles and image encodings may render incorrectly. The offline bundle omits supplementary PDF.js resources. Large inputs can exhaust browser memory. Use trusted files.
-- This is not a redaction or sanitisation tool. Copied pages may retain embedded information. Check each output locally before sharing.
-- This is an early prototype. The automated tests cover the processing engine. Verify the interface and downloads in the target browsers before releasing.
+## Before submitting a document
+
+Image conversion removes text selection and can make small print hard to read. Check names, numbers, signatures and fine print at full zoom. Keep your originals. The app only checks the limits you enter.
+
+Use ordinary scans and documents. Encrypted PDFs are unsupported. Editing may affect signatures, forms, annotations, links and accessibility information. Some uncommon fonts and image formats may display incorrectly. On devices with limited memory, work with a few pages at a time.
+
+The app does not upload your documents. Copied pages may retain embedded information. Do not rely on page removal for secure redaction.
 
 ## Development
 
-Use Node.js 24 with npm. The build script creates one self-contained HTML file from the shell, app, engine and bundled dependency code. PDF.js uses its legacy distribution for broader compatibility.
+Use Node.js 24 and npm in the project folder.
 
 ```sh
 npm install
@@ -33,16 +41,20 @@ npm run build
 npm test
 ```
 
-The tests generate fictional samples in memory. They exercise page extraction, rotation, JPEG and PNG import, mixed document assembly, A4 conversion and both feasible and infeasible size limits. The test process uses a temporary folder for bundled PDF.js modules and removes it on exit. No sample files are needed.
+Edit the source files and rebuild before publishing. The test suite uses synthetic data and requires no private documents.
 
-## Manual checks before publishing
+| File | Purpose |
+| --- | --- |
+| shell.html | Layout, logo, styling and accessibility labels |
+| app.js | File selection, page controls, previews and download |
+| engine.js | PDF assembly, rendering, image conversion and sample data |
+| build.cjs | Generates the self-contained homepage and legacy redirect |
+| test.cjs | Checks the homepage, old URL, mixed imports, rotation, A4 and file-size limits |
+| index.html | Ready-to-use application and GitHub Pages entry point |
+| PDFStudio.html | Compatibility redirect for existing links |
 
-- Disconnect from the network. Open the HTML, load the three-page sample, move page 3 to the front, rotate it, remove one page and preview the result.
-- Set the page limit to one. Confirm the message about removing a page. Increase it to two and prepare again.
-- Select A4 and use a 1 KB target. Verify the over-limit warning. Raise the limit to 500 KB and compare the downloaded file size with the report.
-- Check keyboard controls, a narrow screen and a fresh browser profile. Verify non-Latin scripts and fine print with fictional examples.
-- Report issues using synthetic reproductions only. Never attach private documents.
+## Contributing
 
-## Release status
+For a bug report, include the browser, operating system, steps to reproduce and expected result. Use the built-in sample or a fictional document. Keep personal files out of public issues.
 
-Third-party licences are included in NOTICE.txt and the HTML. The author should choose a licence for the original code before publishing this project as open source. The repository has no built-in analytics.
+The app uses [pdf-lib](https://github.com/Hopding/pdf-lib) and [PDF.js](https://github.com/mozilla/pdf.js). See [NOTICE.txt](NOTICE.txt) for third-party licence notices.

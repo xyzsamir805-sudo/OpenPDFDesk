@@ -5,7 +5,14 @@ const canvas=()=>make('canvas')
 const bytesLabel=n=>n.toLocaleString('en-US')+' bytes'
 const blobModule=b64=>URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:'text/javascript'}))
 let viewer, busy=false, items=[], preview=[], index=0, outputURL, resultDoc, epoch=0
-function message(text='',bad=false){$('status').textContent=text;$('status').className=bad?'bad':''}
+function message(text='',bad=false){
+  const notice=$('status')
+  if($('result').hidden && items.length) $('feedback').append(notice)
+  else $('workspace').append(notice)
+  notice.textContent=text
+  notice.className=bad?'bad':''
+  if(bad)notice.scrollIntoView({block:'nearest'})
+}
 function invalidate(){
   if(outputURL)URL.revokeObjectURL(outputURL)
   if(resultDoc)resultDoc.view.destroy()
@@ -15,6 +22,7 @@ function invalidate(){
 }
 function lock(value){
   busy=value
+  $('buildLabel').textContent=value?'Working…':'Prepare PDF'
   for(const el of document.querySelectorAll('main button, main input, main select')) {
     if(value){el.dataset.was=el.disabled?'1':'0';el.disabled=true}
     else if(el.dataset.was!==undefined){el.disabled=el.dataset.was==='1';delete el.dataset.was}
@@ -33,7 +41,9 @@ function releaseUnused(old){
 function redraw(){
   invalidate();message()
   const pages=$('pages'), n=items.length
-  $('count').textContent=n?n+' page'+(n===1?'':'s'):'Your pages'
+  $('count').textContent=n?n+' page'+(n===1?'':'s'):'Your files'
+  $('emptyHint').hidden=!!n
+  $('editHint').hidden=!n
   $('tools').hidden=pages.hidden=!n
   $('drop').hidden=!!n
   $('build').disabled=busy||!n
@@ -122,7 +132,7 @@ async function prepare(){
     const ok=bytes.length<=limit
     const box=$('result'), title=make('strong'), detail=make('p'), info=make('p')
     title.textContent=ok?'Within your limits':'Over by '+bytesLabel(bytes.length-limit)
-    detail.textContent=bytesLabel(bytes.length)+' · '+items.length+' page(s)'
+    detail.textContent=bytesLabel(bytes.length)+' · '+items.length+(items.length===1?' page':' pages')
     info.textContent=side?'Image PDF · '+side+' px long edge. Check small text.':'No additional image conversion.'
     box.className=ok?'':'warn'
     box.append(title,detail,info)
@@ -134,7 +144,7 @@ async function prepare(){
     box.append(button('Preview output','Preview output',()=>show(Studio.pagesOf(resultDoc),0,'Output')))
     outputURL=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
     const link=make('a')
-    link.href=outputURL;link.download='prepared.pdf';link.textContent=ok?'Download PDF':'Download over-limit PDF'
+    link.href=outputURL;link.download='OpenPDFDesk.pdf';link.textContent=ok?'Download PDF':'Download over-limit PDF'
     if(ok)link.className='primary'
     box.append(link);box.hidden=false;message()
     box.scrollIntoView({block:'nearest'})
@@ -146,10 +156,17 @@ $('files').onchange=e=>{const files=[...e.target.files];e.target.value='';add(fi
 $('demo').onclick=async()=>{try{await add([new File([await Studio.demo()],'Example.pdf')])}catch(e){message(e.message,true)}}
 $('build').onclick=prepare
 $('clear').onclick=()=>{const old=items;items=[];releaseUnused(old);redraw()}
-for(const el of document.querySelectorAll('aside input,aside select'))el.oninput=()=>{invalidate();message()}
+function syncSize(){
+  const kb=Number($('limit').value)*($('unit').value==='MB'?1000:1)
+  for(const el of document.querySelectorAll('[data-kb]'))el.setAttribute('aria-pressed', String(Number(el.dataset.kb)===kb))
+  $('allow').disabled=$('a4').checked
+  $('allowHint').textContent=$('a4').checked?'A4 mode already converts pages to images.':'Only if needed. Image conversion removes text selection and can soften small print.'
+}
+syncSize()
+for(const el of document.querySelectorAll('aside input,aside select'))el.oninput=()=>{invalidate();message();syncSize()}
 for(const el of document.querySelectorAll('[data-kb]'))el.onclick=()=>{
   const kb=Number(el.dataset.kb)
-  $('limit').value=kb===1000?1:kb;$('unit').value=kb===1000?'MB':'KB';invalidate();message()
+  $('limit').value=kb===1000?1:kb;$('unit').value=kb===1000?'MB':'KB';invalidate();message();syncSize()
 }
 const area=$('workspace')
 area.ondragover=e=>{e.preventDefault();$('drop').classList.add('over')}
