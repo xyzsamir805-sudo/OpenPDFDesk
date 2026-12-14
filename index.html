@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Combine PDFs and images, reorder pages and check your upload limit in your browser with OpenPDFDesk. Your files stay on your device.">
+<meta name="description" content="Merge and split PDFs, export pages as images and resize photos or signatures to meet application form requirements. Your files stay on your device.">
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>OpenPDFDesk · Prepare a PDF for upload</title>
+<title>OpenPDFDesk · PDF tools and photo resizing</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23c63b26' d='M3 6 18 10V37L3 32ZM21 10 37 5V32L21 37Z'/%3E%3Cpath fill='%23202a36' d='M21 2 33 0V4L21 8Z'/%3E%3C/svg%3E">
 <style>
 :root{--paper:#faf9f6;--line:#dfdfdb;--ink:#202937;--quiet:#596372;--red:#bc3922;--tint:#fff0e9;--green:#12654e}
@@ -99,6 +99,99 @@ section,aside{padding:16px}.local{font-size:12px;gap:5px}header .row{height:62px
 @media(max-width:375px){
 .wrap{padding:0 11px}section,aside{padding:12px}.local svg{display:none}.brand{font-size:18px}#tools button{padding:5px 7px}dialog button{padding:6px 8px}
 }
+:root{--surface:#fff;--soft:#f6f6f4;--selected:#9f2e1a;--preview:#e8ebe9;--ok:#eaf7f0;--oktext:#105642;--warn:#fff1e5;--warntext:#892c14}
+html.dark{color-scheme:dark;--paper:#121820;--surface:#1c2430;--ink:#f2f4f9;--quiet:#b6c4d6;--line:#3a4859;--green:#8de1c6;--soft:#273242;--selected:#ffaf93;--tint:#48291f;--preview:#101720;--ok:#173a33;--oktext:#a3f0d6;--warn:#452b1c;--warntext:#ffd6ac}
+header,section,aside,button,a,input,select,dialog{background:var(--surface);border-color:var(--line)}
+button:hover:not(:disabled),a:hover{background:var(--soft);border-color:var(--quiet)}
+.brand span span{color:var(--selected)}
+.card,.kicker{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.card .row button:last-child,#demo{color:var(--selected)}
+#sheet{background:var(--preview)}
+#result,#status:not(:empty),#imageResult,.notice:not(:empty){background:var(--ok);color:var(--oktext)}
+#result.warn,#status.bad,#imageResult.warn,.notice.bad:not(:empty){background:var(--warn);color:var(--warntext)}
+html.dark #drop{background:radial-gradient(#405066 0.7px,transparent 1px) 0 0 / 19px 19px,#212b38;border-color:#6b7786}
+html.dark .brand svg path:nth-child(3){fill:var(--ink)}
+html.dark .primary{background:#ac321c;border-color:#e07158}
+html.dark .primary:hover:not(:disabled){background:#902410}
+#build:disabled,#makeImage:disabled{color:var(--quiet);background:var(--soft);border-color:var(--line);opacity:.75}
+#theme{padding:9px;width:42px;min-height:42px;border-radius:50%}
+#theme .sun,html.dark #theme .moon{display:none}
+html.dark #theme .sun{display:block}
+header .line{gap:19px}
+.modebar{display:flex;gap:8px;flex-wrap:wrap;padding-top:23px}
+.modebar button{font-size:14px;color:var(--quiet);padding:10px 16px;gap:9px}
+.modebar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.modebar svg,.pickIcon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.hero{padding:22px 0 23px}
+h1{font-size:clamp(29px,3.6vw,40px)}
+h2{font-size:18px}
+#unit{flex:none;min-width:84px}
+.full{width:100%}
+select.full{max-width:100%;text-overflow:ellipsis}
+label.check{font-size:14px}
+#drop.over,html.dark #drop.over,#imageDrop.over{border-color:var(--selected);background:var(--tint)}
+#drop{padding:43px 10px 34px}
+#tools{flex-wrap:wrap;justify-content:flex-end}
+input[type=range]{padding:0;height:25px;min-height:25px;accent-color:var(--red)}
+input::placeholder{color:var(--quiet);opacity:.82}
+#extras{margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line)}
+#extras summary{font-weight:620;font-size:14px}
+#extras[open] summary{color:var(--selected)}
+#extras .hint,.under{font-size:13px;color:var(--quiet);margin-top:6px}
+#extras .check{margin-top:12px}
+#pdfSettings hr{margin:16px 0 0}
+.options button[aria-pressed=true],.switch button[aria-pressed=true]{color:var(--selected);border-color:#d98170;background:var(--tint)}
+.switch{display:flex;gap:6px}
+.switch button{flex:1;padding:8px 4px;min-height:41px;font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.grid2>div{min-width:0}
+#imageStage{container-type:size;display:flex;align-items:center;justify-content:center;min-height:276px;height:clamp(260px,38vh,400px);padding:24px;background:repeating-conic-gradient(var(--soft) 0 25%,var(--preview) 0 50%) 0/20px 20px;border:1px solid var(--line);border-radius:12px;margin:17px 0 11px}
+#imageCanvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 4px 18px #13233120;touch-action:none;cursor:grab;object-fit:contain}
+#imageCanvas:active{cursor:grabbing}
+@supports (width:1cqh){#imageCanvas{width:min(100%,max(1px,calc(100cqh * var(--imageRatio,1))))!important}}
+#imageDrop{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--soft);border-radius:14px;border:1.5px dashed var(--line);margin-top:20px;text-align:center;min-height:365px;padding:30px 12px}
+#imageDrop p{font-size:14px;max-width:360px;margin:5px 0 19px}
+#imageDrop h3{font-size:21px;letter-spacing:-.55px;margin:13px 0 0}
+#sampleImage{border:none;margin-top:8px;color:var(--selected);background:transparent;text-decoration:underline;text-underline-offset:4px}
+#imageTools button,#adjust button{font-size:13px;min-height:40px;padding:8px 11px}
+#adjust,#imageTools{flex-wrap:wrap}
+#imageMeta{overflow-wrap:anywhere;font-size:13px}
+#makeImage{margin-top:19px;min-height:48px;width:100%}
+#imageResult,.notice:not(:empty){margin-top:14px;padding:13px;border-radius:10px;overflow-wrap:anywhere;font-size:14px}
+#imageResult p{color:inherit;font-size:13px;margin-top:5px}
+#imageResult a{margin-top:10px}
+#imageResult img{display:block;margin:auto;max-width:100%;max-height:200px;object-fit:contain}
+#imageResult details,#result details{margin-top:10px}
+#imageResult summary,#result summary{font-size:13px;font-weight:600;padding:4px 0}
+#imageResult details a,#result details a{font-size:13px;overflow-wrap:anywhere;padding:8px}
+#result details a{justify-content:space-between;gap:10px}
+#result details small{flex-shrink:0;font-size:11px}
+.card small{line-height:1.55}
+.rangehint{font-size:13px;color:var(--green);margin:12px 0 0}
+#modeNote{margin-top:16px}
+#toolControls{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#imagePanel small{font-weight:400}
+#imageWorkspace label{margin-top:12px}
+#imagePanel .line{flex-wrap:wrap}
+@media(max-width:875px){
+.modebar{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:15px}
+.modebar button{padding:9px 7px;gap:7px;font-size:14px}
+.hero{padding:18px 0}
+.hero p{font-size:14px}
+#drop{padding:27px 8px 18px}
+#imageDrop{min-height:265px;padding:18px 8px}
+header .line{gap:10px}
+#imageStage{height:260px;min-height:200px}
+}
+@media(max-width:450px){
+.modebar button{font-size:13px;padding:8px 3px;gap:5px;letter-spacing:-.2px}
+.modebar svg{width:16px}
+#imageDrop h3{font-size:18px}
+#imageDrop p{font-size:13px}
+header .local svg{display:none}
+#theme{width:37px;min-height:37px;padding:7px}
+}
+@media(max-width:360px){.modebar svg,.local{display:none}.card .row{gap:1px}.card .row button{font-size:16px}.modebar button{font-size:12px}}
 </style>
 </head>
 <body>
@@ -108,11 +201,17 @@ section,aside{padding:16px}.local{font-size:12px;gap:5px}header .row{height:62px
     <path d="M21 3 33 0V4L21 7ZM7 2 18 5V7L7 4Z" fill="#202937"/>
     <path d="M7 15 14 17M7 21 14 23M25 17 33 15M25 23 30 21.7" fill="none" stroke="white" stroke-linecap="round" stroke-width="2"/>
   </svg><span>Open<span>PDF</span>Desk</span></div>
-  <div class="local"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v3"/></svg>Files stay local</div>
+  <div class="line"><div class="local"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v3"/></svg>Files stay local</div><button id="theme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewBox="0 0 24 24" class="pickIcon moon" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="pickIcon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button></div>
 </div></header>
 <main class="wrap">
-<div class="hero"><h1>Prepare a PDF for upload</h1><p>Combine files, arrange pages and check the final size against your upload limit.</p></div>
-<div class="layout">
+<nav class="modebar" aria-label="Tools">
+  <button data-mode="pdf" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v6h5M10 13h5m-5 4h5"/></svg>Prepare PDF</button>
+  <button data-mode="photo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16q3.5-6 7 0m2-6h5m-5 4h3"/></svg>Photo &amp; signature</button>
+  <button data-mode="split" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H3v16h6M15 4h6v16h-6M12 2v3m0 4v5m0 4v4"/></svg>Split PDF</button>
+  <button data-mode="images" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 6-5 4 3 4-5 4 4"/><circle cx="9" cy="8" r="1.5"/></svg>PDF to images</button>
+</nav>
+<div class="hero"><h1 id="headline">Prepare a PDF for upload</h1><p id="subtitle">Combine files, arrange pages and check the final size against your upload limit.</p></div>
+<div class="layout" id="pdfPanel">
 <section id="workspace" aria-labelledby="count">
   <div class="row">
     <div class="line"><span class="kicker">1</span><h2 id="count">Your files</h2></div>
@@ -141,19 +240,96 @@ section,aside{padding:16px}.local{font-size:12px;gap:5px}header .row{height:62px
 </section>
 <aside aria-labelledby="setup">
   <div class="line"><span class="kicker">2</span><h2 id="setup">Export settings</h2></div>
-  <label for="limit">Maximum file size</label>
+  <div id="pdfSettings"><label for="limit">Maximum file size</label>
   <div class="line"><input type="number" id="limit" min="0.001" step="any" value="500" inputmode="decimal"><select id="unit" aria-label="Size unit"><option>KB</option><option>MB</option></select></div>
   <div class="line options"><button data-kb="100">100 KB</button><button data-kb="200">200 KB</button><button data-kb="500">500 KB</button><button data-kb="1000">1 MB</button></div>
   <label for="max">Maximum pages <small>Optional</small></label><input id="max" type="number" min="1" placeholder="Up to 30" inputmode="numeric">
   <hr>
   <label class="check"><input type="checkbox" id="allow" aria-describedby="allowHint">Allow image compression</label><p class="hint" id="allowHint">Image conversion can soften small print.</p>
   <label class="check"><input type="checkbox" id="a4">Fit pages to A4 portrait</label><p class="hint">Centres each page without cropping and converts it to an image.</p>
+  <details id="extras">
+    <summary>Watermark &amp; page numbers</summary>
+    <label for="mark">Watermark text <small>Optional</small></label>
+    <input id="mark" maxlength="60" placeholder="e.g. DRAFT" autocomplete="off">
+    <p class="hint">Diagonal on every page. Use English letters, digits or basic punctuation.</p>
+    <label class="check"><input type="checkbox" id="numbers">Number pages at the bottom</label>
+    <p class="hint">Check the output for overlapping text before you download.</p>
+  </details>
+  </div>
+  <div id="batchSettings" hidden>
+    <label for="ranges" id="rangeTitle">Page ranges</label>
+    <input type="text" id="ranges" autocomplete="off" placeholder="e.g. 1-2, 3" aria-describedby="rangeHelp">
+    <p class="under" id="rangeHelp"></p>
+    <div id="rasterSettings" hidden>
+      <label for="exportType">Format</label><select class="full" id="exportType"><option value="jpg">JPG</option><option value="png">PNG</option></select>
+      <label for="edge">Long edge</label><select class="full" id="edge"><option value="1000">1,000 px</option><option value="1600" selected>1,600 px</option><option value="2200">2,200 px</option><option value="3000">3,000 px</option></select>
+      <label for="quality" id="jpgLabel" class="row">JPG quality <span id="qualityLabel">90%</span></label><input id="quality" type="range" min="15" max="100" value="90">
+    </div>
+    <p class="rangehint" id="rangeCount" aria-live="polite"></p>
+    <p class="hint" id="modeNote">Ranges follow the order on screen. PDF size limits, watermarks and numbering apply only in Prepare PDF.</p>
+  </div>
   <button class="primary" id="build" disabled><span id="buildLabel">Prepare PDF</span><span aria-hidden="true">→</span></button>
   <div id="feedback"></div><div id="result" aria-live="polite" hidden></div>
 </aside></div>
+<div class="layout" id="imagePanel" hidden>
+<section id="imageWorkspace" aria-labelledby="imageTitle">
+  <div id="toolControls">
+    <div class="line"><span class="kicker">1</span><h2 id="imageTitle">Your image</h2></div>
+    <div id="imageTools" class="line" hidden><button id="replaceImage">Replace</button><button id="clearImage">Clear</button></div>
+  </div>
+  <input id="imageInput" hidden type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png">
+  <div id="imageDrop">
+    <svg viewBox="0 0 158 100" width="140" aria-hidden="true">
+      <g transform="rotate(-9 80 50)"><rect x="16" y="12" width="121" height="72" rx="8" fill="#c0dfd9" stroke="#397664" stroke-width="2"/></g>
+      <rect x="25" y="16" width="121" height="75" rx="8" fill="#fff" stroke="#334153" stroke-width="2"/>
+      <rect x="34" y="26" width="43" height="54" rx="3" fill="#ffddbd"/>
+      <circle cx="55.5" cy="44" r="10" fill="#bf593e"/>
+      <path d="M39 74q0-17 16.5-17T72 74Z" fill="#bf593e"/>
+      <path d="M89 34h42M89 43h31M89 76h43" stroke="#afbac8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M88 69q20-28 14-9t10 1q-1 13 7 5l12-2" fill="none" stroke="#28594c" stroke-width="2"/>
+    </svg>
+    <h3>Add a photo or signature</h3><p>JPG or PNG · Up to 30 MB<br>Only the resized copy is downloaded.</p>
+    <button class="primary" id="pickImage">Choose image</button>
+    <button id="sampleImage">Try a sample</button>
+  </div>
+  <div id="editor" hidden>
+    <div id="imageStage"><canvas id="imageCanvas" role="img" aria-label="Resized image preview"></canvas></div>
+    <p id="imageMeta"></p>
+    <div class="row" id="adjust" style="margin-top:12px"><div class="line"><button id="turnImage">↻ Rotate</button><button id="resetCrop">Reset view</button></div><small id="frameHint"></small></div>
+    <div id="sliders">
+      <label class="row" for="mag">Zoom <span id="magValue">1.00×</span></label>
+      <input id="mag" type="range" min="100" max="400" value="100">
+      <div class="grid2"><div><label for="shiftX">Horizontal</label><input id="shiftX" type="range" min="-100" max="100" value="0"></div>
+      <div><label for="shiftY">Vertical</label><input id="shiftY" type="range" min="-100" max="100" value="0"></div></div>
+      <p class="hint">Drag the image or use the sliders to adjust the crop.</p>
+    </div>
+  </div>
+  <div id="imageError" class="notice bad" role="alert"></div>
+</section>
+<aside aria-labelledby="imageSettings">
+  <div class="line"><span class="kicker">2</span><h2 id="imageSettings">Image requirements</h2></div>
+  <label for="preset">Starting dimensions</label>
+  <select id="preset" class="full">
+    <option value="110x140">Photo · 110 × 140 px</option><option value="200x230">Photo · 200 × 230 px</option>
+    <option value="200x50">Signature · 200 × 50 px</option><option value="140x60">Signature · 140 × 60 px</option>
+    <option value="custom">Custom size</option>
+  </select>
+  <p class="under">Examples only. Check your form for the exact requirements.</p>
+  <div class="grid2"><div><label for="iw">Width (px)</label><input id="iw" type="number" value="110" min="1" max="5000" inputmode="numeric"></div>
+  <div><label for="ih">Height (px)</label><input id="ih" type="number" value="140" min="1" max="5000" inputmode="numeric"></div></div>
+  <label for="framing">Framing</label><select class="full" id="framing"><option value="crop">Crop to fill</option><option value="fit">Fit with white margins</option></select>
+  <label for="format">File format</label><select id="format" class="full"><option value="jpg">JPG · Adjustable quality</option><option value="png">PNG · Lossless</option></select>
+  <div class="grid2">
+    <div><label for="minKB">Min KB</label><input id="minKB" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></div>
+    <div><label for="maxKB">Max KB</label><input id="maxKB" type="number" min="0.001" step="any" value="50" inputmode="decimal" placeholder="Optional"></div>
+  </div>
+  <p class="under" id="sizeHint">JPG quality adjusts to meet the maximum. Your image keeps the exact dimensions.</p>
+  <button id="makeImage" class="primary" disabled>Prepare image →</button>
+  <div id="imageResult" role="status" hidden></div>
+</aside></div>
 <footer>
-  <p>Use ordinary documents and scans. Avoid signed, password-protected or interactive files.</p>
-  <details><summary>About OpenPDFDesk · v0.1.1</summary><p>All processing runs in your browser. One KB is 1,000 bytes. The app checks the limits you enter. A website may have additional requirements. Always preview the file and check small text before you submit.</p></details>
+  <p>OpenPDFDesk v0.2.0 · Use ordinary documents and scans. Avoid signed, password-protected or interactive files.</p>
+  <details><summary>About OpenPDFDesk · v0.2.0</summary><p>All processing runs in your browser. One KB is 1,000 bytes. The app checks the limits you enter. A website may have additional requirements. Always preview the file and check small text before you submit.</p></details>
   <details><summary>Third-party licences</summary><pre>pdf-lib
 MIT License
 
@@ -29086,7 +29262,7 @@ const Studio = (() => {
   function pagesOf(src){
     return src.doc.getPages().map((page,index)=>({src,index,turn:0}))
   }
-  async function assemble(items){
+  async function assemble(items,opts={}){
     const out=await PDFDocument.create()
     const copies=new Map()
     for(const {src} of items)if(!copies.has(src)){
@@ -29099,6 +29275,7 @@ const Studio = (() => {
       p.setRotation(degrees((p.getRotation().angle+turn)%360))
       out.addPage(p)
     }
+    await decorate(out,opts)
     return out.save()
   }
   async function render(p,side,canvas){
@@ -29112,7 +29289,7 @@ const Studio = (() => {
     await page.render({canvasContext:canvas.getContext('2d'),viewport,background:'#ffffff'}).promise
     return {width,height}
   }
-  async function compress(items,limit,a4,makeCanvas,jpeg,progress){
+  async function compress(items,limit,a4,makeCanvas,jpeg,progress,opts={}){
     let smallest
     const levels=[[2200,.89],[1800,.81],[1500,.74],[1280,.66],[1100,.56],[930,.48],[800,.4]]
     for(const [side,quality] of levels){
@@ -29126,6 +29303,7 @@ const Studio = (() => {
         out.addPage([w,h]).drawImage(image,{width:width*k,height:height*k,x:(w-width*k)/2,y:(h-height*k)/2})
       }
       canvas.width=canvas.height=1
+      await decorate(out,opts)
       const bytes=await out.save()
       if(!smallest||bytes.length<smallest.bytes.length)smallest={bytes,side}
       if(bytes.length<=limit)break
@@ -29153,7 +29331,134 @@ const Studio = (() => {
     }
     return pdf.save()
   }
-  return {load,pagesOf,assemble,render,compress,demo}
+  // Commas separate output files in split mode. All page numbers are 1-based.
+  function ranges(text,n,split=false){
+    if(!n)throw Error('Add a document first.')
+    if(!text.trim())return split?Array.from({length:n},(_,i)=>[i]):[Array.from({length:n},(_,i)=>i)]
+    const used=new Set()
+    return text.split(',').map(token=>{
+      const match=token.trim().match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/)
+      if(!match)throw Error('Use a list such as 1-2, 3. Leave it blank for all pages.')
+      const lo=Number(match[1]),hi=Number(match[2]||match[1])
+      if(lo<1||lo>hi||hi>n)throw Error('Use ascending ranges between 1 and '+n+'.')
+      const group=[]
+      for(let i=lo-1;i<hi;i++){
+        if(used.has(i))throw Error('Page '+(i+1)+' occurs more than once. Remove overlapping ranges.')
+        used.add(i)
+        group.push(i)
+      }
+      return group
+    })
+  }
+
+  // Map visible coordinates back to each PDF crop box, including rotated pages.
+  function stampOptions(options={}){
+    const text=(options.mark||'').trim()
+    if(text.length>60||/[^\x20-\x7e]/.test(text))throw Error('Use up to 60 English letters, numbers or basic punctuation for the watermark.')
+    return {...options,mark:text}
+  }
+  async function decorate(doc,opts={}){
+    const {mark,numbers}=stampOptions(opts)
+    if(!mark&&!numbers)return
+    const font=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold)
+    const pages=doc.getPages()
+    for(const [i,page] of pages.entries()){
+      const {x,y,width:w,height:h}=page.getCropBox()
+      const r=(page.getRotation().angle%360+360)%360
+      const W=r%180?h:w,H=r%180?w:h
+      const local=(u,v)=>({
+        0:[x+u,y+v],90:[x+w-v,y+u],180:[x+w-u,y+h-v],270:[x+v,y+h-u]
+      })[r]
+      function write(s,size,cx,cy,a,opacity){
+        const half=font.widthOfTextAtSize(s,size)/2, rad=a*Math.PI/180
+        const u=cx-half*Math.cos(rad)+size*.34*Math.sin(rad)
+        const v=cy-half*Math.sin(rad)-size*.34*Math.cos(rad)
+        const [px,py]=local(u,v)
+        page.drawText(s,{font,size,x:px,y:py,rotate:degrees(r+a),opacity,color:PDFLib.rgb(.13,.18,.25)})
+      }
+      if(mark){
+        const size=Math.min(W*.76/font.widthOfTextAtSize(mark,1),W*.13,H*.14,H*1.48/font.widthOfTextAtSize(mark,1))
+        write(mark,size,W/2,H/2,26,.2)
+      }
+      if(numbers){
+        const size=Math.min(11,W/17,H/14)
+        write((i+1)+' / '+pages.length,size,W/2,Math.min(20,H*.05),0,1)
+      }
+    }
+  }
+
+  // Store already encoded images/PDFs in a portable, uncompressed ZIP archive.
+  const crcTable=Uint32Array.from({length:256},(_,i)=>{
+    for(let k=0;k<8;k++)i=i&1?0xedb88320^(i>>>1):i>>>1
+    return i>>>0
+  })
+  function archive(files){
+    const local=[],central=[]
+    let offset=0,total=0
+    const u16=(a,p,x)=>new DataView(a.buffer).setUint16(p,x,true)
+    const u32=(a,p,x)=>new DataView(a.buffer).setUint32(p,x,true)
+    for(const {name,bytes} of files){
+      const filename=new TextEncoder().encode(name)
+      let crc=-1
+      for(const b of bytes)crc=crcTable[(crc^b)&255]^(crc>>>8)
+      const head=new Uint8Array(30+filename.length)
+      u32(head,0,0x04034b50);u16(head,4,20);u16(head,6,2048);u16(head,12,33)
+      u32(head,14,~crc);u32(head,18,bytes.length);u32(head,22,bytes.length)
+      u16(head,26,filename.length);head.set(filename,30)
+      const rec=new Uint8Array(46+filename.length)
+      u32(rec,0,0x02014b50);u16(rec,4,20);rec.set(head.subarray(4,30),6)
+      u32(rec,42,offset);rec.set(filename,46)
+      local.push(head,bytes);central.push(rec)
+      offset+=head.length+bytes.length;total+=rec.length
+    }
+    const end=new Uint8Array(22)
+    u32(end,0,0x06054b50);u16(end,8,files.length);u16(end,10,files.length)
+    u32(end,12,total);u32(end,16,offset)
+    return new Blob([...local,...central,end],{type:'application/zip'})
+  }
+
+  function dimensions(w,h){
+    if(![w,h].every(n=>Number.isInteger(n)&&n>0&&n<=5000)||w*h>12000000)
+      throw Error('Use whole numbers from 1 to 5000 pixels, up to 12 million pixels in total.')
+  }
+  // Shared drawing logic for the live crop and the downloaded image.
+  function frame(canvas,image,{w,h,turn=0,fit=false,zoom=1,panX=0,panY=0}){
+    dimensions(w,h)
+    canvas.width=w;canvas.height=h
+    const g=canvas.getContext('2d')
+    const iw=image.naturalWidth||image.width,ih=image.naturalHeight||image.height
+    const rw=turn%180?ih:iw,rh=turn%180?iw:ih
+    const scale=fit?Math.min(w/rw,h/rh):Math.max(w/rw,h/rh)*zoom
+    const dx=fit?0:(rw*scale-w)/2,dy=fit?0:(rh*scale-h)/2
+    g.fillStyle='white';g.fillRect(0,0,w,h)
+    g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
+    g.save()
+    g.translate(w/2+panX*dx,h/2+panY*dy)
+    g.rotate(turn*Math.PI/180)
+    g.drawImage(image,-iw*scale/2,-ih*scale/2,iw*scale,ih*scale)
+    g.restore()
+    return {dx,dy,scale}
+  }
+  async function encodeSize(encode,max,format){
+    if(format==='png')return {bytes:await encode(),quality:null}
+    let best,smallest
+    async function attempt(q){
+      const bytes=await encode(q/100)
+      const candidate={bytes,quality:q}
+      if(!smallest||bytes.length<smallest.bytes.length)smallest=candidate
+      if(bytes.length<=max&&(!best||best.quality<q))best=candidate
+      return bytes.length<=max
+    }
+    if(await attempt(100))return best
+    let lo=1,hi=99
+    while(lo<=hi){
+      const mid=(lo+hi)>>1
+      if(await attempt(mid))lo=mid+1
+      else hi=mid-1
+    }
+    return best||smallest
+  }
+  return {load,pagesOf,assemble,render,compress,demo,ranges,archive,dimensions,frame,encodeSize,stampOptions}
 })()
 </script>
 <script>'use strict'
@@ -29163,6 +29468,126 @@ const canvas=()=>make('canvas')
 const bytesLabel=n=>n.toLocaleString('en-US')+' bytes'
 const blobModule=b64=>URL.createObjectURL(new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:'text/javascript'}))
 let viewer, busy=false, items=[], preview=[], index=0, outputURL, resultDoc, epoch=0
+const modes={
+  pdf:['Prepare a PDF for upload','Combine files, arrange pages and check the final size against your upload limit.','Export settings','Prepare PDF'],
+  split:['Split a PDF by page range','Make one file per page or choose groups of pages to keep together.','Split settings','Split PDF'],
+  images:['Save pages as images','Export selected pages as JPG or PNG, individually or in a ZIP.','Image settings','Export images'],
+  photo:['Resize a photo or signature','Match the dimensions and file size on your form. Preview the crop before downloading.']
+}
+let mode='pdf'
+const batchURLs=[]
+function theme(dark){
+  document.documentElement.classList.toggle('dark',dark)
+  $('theme').title='Switch to '+(dark?'light':'dark')+' mode'
+  $('theme').setAttribute('aria-label',$('theme').title)
+  try{localStorage.setItem('openpdfdesk-theme',dark?'dark':'light')}catch{}
+}
+let initialTheme
+try{initialTheme=localStorage.getItem('openpdfdesk-theme')}catch{}
+theme(initialTheme?initialTheme==='dark':matchMedia('(prefers-color-scheme: dark)').matches)
+$('theme').onclick=()=>theme(!document.documentElement.classList.contains('dark'))
+
+function rangeSummary(){
+  if(!['split','images'].includes(mode))return
+  const note=$('rangeCount')
+  note.textContent=''
+  if(!items.length)return
+  try{
+    const groups=Studio.ranges($('ranges').value,items.length,mode==='split')
+    const count=mode==='split'?groups.length:groups.flat().length
+    note.textContent=count+(count===1?' file':' files')+' · '+groups.flat().length+' of '+items.length+' pages selected'
+    note.style.color=''
+  }catch(e){note.style.color='var(--selected)';note.textContent=e.message}
+}
+function changeMode(next){
+  if(busy||mode===next)return
+  invalidate();message()
+  mode=next
+  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+  $('headline').textContent=modes[mode][0]
+  $('subtitle').textContent=modes[mode][1]
+  $('pdfPanel').hidden=mode==='photo'
+  $('imagePanel').hidden=mode!=='photo'
+  if(mode==='photo')return
+  $('setup').textContent=modes[mode][2]
+  $('buildLabel').textContent=modes[mode][3]
+  $('pdfSettings').hidden=mode!=='pdf'
+  $('batchSettings').hidden=mode==='pdf'
+  $('rasterSettings').hidden=mode!=='images'
+  $('rangeTitle').textContent=mode==='split'?'Page ranges':'Pages to export'
+  $('ranges').value=''
+  $('rangeHelp').textContent=mode==='split'?'Leave blank for one PDF per page. Enter 1-2, 3 for two PDFs. Unlisted pages are skipped.':'Leave blank for all pages, or enter 1-2, 4 to export three images.'
+  rangeSummary()
+}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>changeMode(b.dataset.mode)
+
+function downloadLink(blob,name,label){
+  const a=make('a')
+  a.href=URL.createObjectURL(blob)
+  batchURLs.push(a.href)
+  a.download=name
+  a.textContent=label
+  return a
+}
+const encodeCanvas=(c,type,q)=>new Promise((resolve,reject)=>{
+  c.toBlob(async b=>{
+    if(!b||b.type!==type){reject(Error('The browser could not encode that image format.'));return}
+    try{resolve(new Uint8Array(await b.arrayBuffer()))}catch(e){reject(e)}
+  },type,q)
+})
+async function batch(){
+  invalidate()
+  const split=mode==='split'
+  try{
+    const parsed=Studio.ranges($('ranges').value,items.length,split)
+    const groups=split?parsed:parsed.flat().map(i=>[i])
+    const kind=split?'pdf':$('exportType').value
+    const mime=split?'application/pdf':kind==='jpg'?'image/jpeg':'image/png'
+    lock(true)
+    const files=[]
+    let total=0
+    const fmt=i=>String(i+1).padStart(2,'0')
+    const surface=canvas()
+    for(const [j,group] of groups.entries()){
+      message('Preparing '+(j+1)+' of '+groups.length+'…')
+      const suffix=fmt(group[0])+(group.length>1?'-'+fmt(group.at(-1)):'')
+      const name='pages-'+suffix+'.'+kind
+      let bytes
+      if(split)bytes=await Studio.assemble(group.map(i=>items[i]))
+      else {
+        await Studio.render(items[group[0]],Number($('edge').value),surface)
+        bytes=await encodeCanvas(surface,mime,Number($('quality').value)/100)
+      }
+      total+=bytes.length
+      if(total>100000000)throw Error('Combined output exceeded 100 MB. Choose fewer pages or a smaller resolution.')
+      files.push({bytes,name})
+    }
+    surface.width=surface.height=1
+    const box=$('result'), title=make('strong'), note=make('p')
+    box.className=''
+    title.textContent=files.length+' '+kind.toUpperCase()+(files.length===1?' file ready':' files ready')
+    note.textContent=bytesLabel(total)+' in total'
+    box.append(title,note)
+    if(files.length===1){
+      const a=downloadLink(new Blob([files[0].bytes],{type:mime}),files[0].name,'Download '+kind.toUpperCase())
+      a.className='primary';box.append(a)
+    }else{
+      const a=downloadLink(Studio.archive(files),'OpenPDFDesk-'+kind+'.zip','Download all as ZIP')
+      a.className='primary';box.append(a)
+      const individual=make('details'),summary=make('summary')
+      summary.textContent='Download individual files';individual.append(summary)
+      for(const f of files){
+        const link=downloadLink(new Blob([f.bytes],{type:mime}),f.name,f.name)
+        const size=make('small');size.textContent=Math.ceil(f.bytes.length/1000)+' KB'
+        link.append(size);individual.append(link)
+      }
+      box.append(individual)
+    }
+    message();box.hidden=false;box.scrollIntoView({block:'nearest'})
+  }catch(e){invalidate();message(e.message,true)}
+  finally{if(busy)lock(false)}
+}
+
 function message(text='',bad=false){
   const notice=$('status')
   if($('result').hidden && items.length) $('feedback').append(notice)
@@ -29172,6 +29597,7 @@ function message(text='',bad=false){
   if(bad)notice.scrollIntoView({block:'nearest'})
 }
 function invalidate(){
+  for(const url of batchURLs.splice(0))URL.revokeObjectURL(url)
   if(outputURL)URL.revokeObjectURL(outputURL)
   if(resultDoc)resultDoc.view.destroy()
   outputURL=resultDoc=null
@@ -29180,7 +29606,7 @@ function invalidate(){
 }
 function lock(value){
   busy=value
-  $('buildLabel').textContent=value?'Working…':'Prepare PDF'
+  $('buildLabel').textContent=value?'Working…':modes[mode][3]||'Prepare PDF'
   for(const el of document.querySelectorAll('main button, main input, main select')) {
     if(value){el.dataset.was=el.disabled?'1':'0';el.disabled=true}
     else if(el.dataset.was!==undefined){el.disabled=el.dataset.was==='1';delete el.dataset.was}
@@ -29197,7 +29623,7 @@ function releaseUnused(old){
   for(const src of new Set(old.map(p=>p.src)))if(!sources.has(src))src.view.destroy()
 }
 function redraw(){
-  invalidate();message()
+  invalidate();message();rangeSummary()
   const pages=$('pages'), n=items.length
   $('count').textContent=n?n+' page'+(n===1?'':'s'):'Your files'
   $('emptyHint').hidden=!!n
@@ -29269,6 +29695,7 @@ $('zoom').onclick=()=>{$('zoom').textContent=$('sheet').classList.toggle('zoom')
 const jpeg=(c,q)=>new Promise((resolve,reject)=>c.toBlob(b=>b?b.arrayBuffer().then(resolve,reject):reject(Error('Could not encode page.')),'image/jpeg',q))
 async function prepare(){
   if(!items.length||busy)return
+  if(mode!=='pdf')return batch()
   invalidate()
   const limit=Math.floor(Number($('limit').value)*($('unit').value==='MB'?1000000:1000))
   const max=$('max').value===''?30:Number($('max').value)
@@ -29277,12 +29704,13 @@ async function prepare(){
   lock(true);message('Building your PDF…')
   try{
     const a4=$('a4').checked
+    const opts=Studio.stampOptions({mark:$('mark').value,numbers:$('numbers').checked})
     let bytes,side=0
     const src=items[0].src
-    const unchanged=items.length===src.doc.getPageCount()&&items.every((p,i)=>p.src===src&&p.index===i&&!p.turn)
-    if(!a4)bytes=unchanged?src.bytes:await Studio.assemble(items)
+    const unchanged=!opts.mark&&!opts.numbers&&items.length===src.doc.getPageCount()&&items.every((p,i)=>p.src===src&&p.index===i&&!p.turn)
+    if(!a4)bytes=unchanged?src.bytes:await Studio.assemble(items,opts)
     if(a4||($('allow').checked&&bytes.length>limit)){
-      const result=await Studio.compress(items,limit,a4,canvas,jpeg,(s,i)=>message('Trying '+s+' px · Page '+i+' of '+items.length))
+      const result=await Studio.compress(items,limit,a4,canvas,jpeg,(s,i)=>message('Trying '+s+' px · Page '+i+' of '+items.length),opts)
       if(a4||result.bytes.length<bytes.length){bytes=result.bytes;side=result.side}
     }
     resultDoc=await Studio.load(bytes,'pdf','prepared.pdf',viewer)
@@ -29291,12 +29719,12 @@ async function prepare(){
     const box=$('result'), title=make('strong'), detail=make('p'), info=make('p')
     title.textContent=ok?'Within your limits':'Over by '+bytesLabel(bytes.length-limit)
     detail.textContent=bytesLabel(bytes.length)+' · '+items.length+(items.length===1?' page':' pages')
-    info.textContent=side?'Image PDF · '+side+' px long edge. Check small text.':'No additional image conversion.'
+    info.textContent=side?'Image PDF · '+side+' px long edge. Check small text.':'No page rasterisation.'
     box.className=ok?'':'warn'
     box.append(title,detail,info)
     if(!ok){
       const advice=make('p')
-      advice.textContent=(!a4&&!$('allow').checked)?'Try enabling image compression.':'Try fewer pages or a larger limit. No lower-quality version was attempted.'
+      advice.textContent=(!a4&&!$('allow').checked)?'Try enabling image compression.':'Try fewer pages or a larger limit. Check that the output is still readable.'
       box.append(advice)
     }
     box.append(button('Preview output','Preview output',()=>show(Studio.pagesOf(resultDoc),0,'Output')))
@@ -29313,19 +29741,203 @@ $('add').onclick=$('pick').onclick=()=>$('files').click()
 $('files').onchange=e=>{const files=[...e.target.files];e.target.value='';add(files)}
 $('demo').onclick=async()=>{try{await add([new File([await Studio.demo()],'Example.pdf')])}catch(e){message(e.message,true)}}
 $('build').onclick=prepare
-$('clear').onclick=()=>{const old=items;items=[];releaseUnused(old);redraw()}
+$('clear').onclick=()=>{const old=items;items=[];$('ranges').value='';$('mark').value='';$('numbers').checked=false;releaseUnused(old);redraw()}
 function syncSize(){
+  $('jpgLabel').hidden=$('quality').hidden=$('exportType').value==='png'
+  $('qualityLabel').textContent=$('quality').value+'%'
+  rangeSummary()
   const kb=Number($('limit').value)*($('unit').value==='MB'?1000:1)
   for(const el of document.querySelectorAll('[data-kb]'))el.setAttribute('aria-pressed', String(Number(el.dataset.kb)===kb))
   $('allow').disabled=$('a4').checked
   $('allowHint').textContent=$('a4').checked?'A4 mode already converts pages to images.':'Only if needed. Image conversion removes text selection and can soften small print.'
 }
 syncSize()
-for(const el of document.querySelectorAll('aside input,aside select'))el.oninput=()=>{invalidate();message();syncSize()}
+for(const el of document.querySelectorAll('#pdfPanel aside input,#pdfPanel aside select'))el.oninput=()=>{invalidate();message();syncSize()}
 for(const el of document.querySelectorAll('[data-kb]'))el.onclick=()=>{
   const kb=Number(el.dataset.kb)
   $('limit').value=kb===1000?1:kb;$('unit').value=kb===1000?'MB':'KB';invalidate();message();syncSize()
 }
+// The image editor has its own local file and result. Switching tools retains the crop.
+let sourceImage=null,turn=0,framed,frameOptions,imageURL,drag,paintID=0,loadID=0
+const pad=()=> $('framing').value==='fit'
+function clearImageResult(){
+  if(imageURL)URL.revokeObjectURL(imageURL)
+  imageURL=null
+  $('imageResult').replaceChildren()
+  $('imageResult').hidden=true
+}
+function imageOptions(){
+  const w=Number($('iw').value),h=Number($('ih').value)
+  Studio.dimensions(w,h)
+  return {w,h,turn,fit:pad(),zoom:Number($('mag').value)/100,panX:Number($('shiftX').value)/100,panY:Number($('shiftY').value)/100}
+}
+function draw(){
+  clearImageResult()
+  $('imageError').textContent=''
+  $('editor').hidden=!sourceImage
+  $('imageTools').hidden=!sourceImage
+  $('imageDrop').hidden=!!sourceImage
+  $('sliders').hidden=pad()
+  $('makeImage').disabled=!sourceImage
+  $('magValue').textContent=(Number($('mag').value)/100).toFixed(2)+'×'
+  $('sizeHint').textContent=$('format').value==='jpg'?'JPG quality adjusts to the maximum. No extra bytes are added to meet a minimum.':'PNG size is checked after encoding. For smaller files, try JPG.'
+  if(!sourceImage)return
+  const c=$('imageCanvas')
+  try{
+    frameOptions=imageOptions()
+    framed=Studio.frame(c,sourceImage,frameOptions)
+    const {w,h}=frameOptions
+    c.hidden=false
+    const widthRatio=w/h
+    c.style.setProperty?.('--imageRatio',widthRatio)
+    c.style.width='min(100%, '+Math.max(1,Math.round(330*widthRatio))+'px)'
+    c.style.height='auto'
+    c.style.aspectRatio=w+' / '+h
+    $('imageMeta').textContent='Original '+sourceImage.width+' × '+sourceImage.height+' px  →  Output '+w+' × '+h+' px'
+    $('frameHint').textContent=framed.scale>1.001?'Enlarged · Check sharpness':pad()?'White margins':'Cropped to fit'
+    $('shiftX').disabled=framed.dx<.01
+    $('shiftY').disabled=framed.dy<.01
+  }catch(e){
+    c.hidden=true;framed=null;$('imageMeta').textContent='';$('frameHint').textContent=''
+    $('imageError').textContent=e.message;$('makeImage').disabled=true
+  }
+}
+function resetFrame(){
+  $('mag').value=100;$('shiftX').value=0;$('shiftY').value=0
+  draw()
+}
+function setImage(image){
+  loadID++
+  sourceImage=image
+  turn=0;drag=null
+  resetFrame()
+  if(!image)$('imageCanvas').width=$('imageCanvas').height=1
+}
+async function readImage(file){
+  if(!file||busy)return
+  setImage(null)
+  const id=loadID
+  let url
+  try{
+    if(!/\.(jpe?g|png)$/i.test(file.name)||file.size>30000000)throw Error('Choose a JPG or PNG file up to 30 MB.')
+    const img=new Image()
+    url=URL.createObjectURL(file)
+    img.src=url
+    await img.decode()
+    if(id!==loadID)return
+    if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>50000000)throw Error('Choose an image up to 50 megapixels.')
+    setImage(img)
+  }catch(e){
+    if(id===loadID){setImage(null);$('imageError').textContent=e.message.startsWith('Choose')?e.message:'Could not decode this image. Try another JPG or PNG.'}
+  }finally{if(url)URL.revokeObjectURL(url)}
+}
+function exampleImage(){
+  const c=canvas(), g=c.getContext('2d')
+  c.width=660;c.height=840
+  g.fillStyle='#e1eeeb';g.fillRect(0,0,660,840)
+  g.fillStyle='#39645c';g.beginPath();g.arc(330,806,255,Math.PI,2*Math.PI);g.fill()
+  g.fillStyle='#334356';g.beginPath();g.arc(330,337,172,0,Math.PI*2);g.fill()
+  g.fillStyle='#f7be93';g.beginPath();g.ellipse(330,361,136,158,0,0,Math.PI*2);g.fill()
+  g.fillStyle='#334356';g.beginPath();g.arc(330,324,154,Math.PI,Math.PI*2);g.fill()
+  for(const x of [276,384]){g.beginPath();g.arc(x,366,10,0,Math.PI*2);g.fill()}
+  g.strokeStyle='#813b2f';g.lineWidth=7;g.beginPath();g.arc(330,398,45,.42,2.72);g.stroke()
+  g.fillStyle='white';g.font='bold 40px sans-serif';g.textAlign='center';g.fillText('SAMPLE',330,723)
+  return c
+}
+function rangeKB(id,otherwise){
+  const el=$(id)
+  if(el.validity?.badInput)throw Error('Enter a valid file size.')
+  if(el.value==='')return otherwise
+  const v=Number(el.value)*1000
+  if(!Number.isFinite(v)||v<0)throw Error('The size limits must be positive.')
+  return id==='minKB'?Math.ceil(v):Math.floor(v)
+}
+async function makePicture(){
+  if(!sourceImage||busy)return
+  if(paintID){cancelAnimationFrame(paintID);paintID=0}
+  draw()
+  if(!framed)return
+  try{
+    const min=rangeKB('minKB',0),max=rangeKB('maxKB',Infinity)
+    if(max<1||min>max)throw Error('Use a positive maximum at least as large as the minimum.')
+    const kind=$('format').value,mime=kind==='png'?'image/png':'image/jpeg'
+    const c=$('imageCanvas')
+    const sig=$('preset').value==='200x50'||$('preset').value==='140x60'
+    lock(true)
+    $('makeImage').textContent='Encoding…'
+    const {bytes,quality}=await Studio.encodeSize(q=>encodeCanvas(c,mime,q),max,kind)
+    const fits=min<=bytes.length&&bytes.length<=max
+    const box=$('imageResult'),heading=make('strong'),detail=make('p')
+    box.className=fits?'':'warn'
+    heading.textContent=fits?(max===Infinity&&!min?'Image ready':'Within your limits'):bytes.length>max?'Over by '+bytesLabel(bytes.length-max):'Below minimum by '+bytesLabel(min-bytes.length)
+    detail.textContent=c.width+' × '+c.height+' px · '+bytesLabel(bytes.length)+(quality?' · JPG '+quality+'%':' · PNG')
+    box.append(heading,detail)
+    if(!fits||quality&&quality<45){
+      const hint=make('p')
+      hint.textContent=!fits?(bytes.length<min?'The file is too small. Try PNG if allowed, or check the dimensions.':'This file exceeds your limit. Try JPG or review the required dimensions.'):'Low JPEG quality. Check the preview for lost detail.'
+      box.append(hint)
+    }
+    imageURL=URL.createObjectURL(new Blob([bytes],{type:mime}))
+    const details=make('details'),summary=make('summary'),img=make('img')
+    summary.textContent='Preview encoded image';img.alt='Final encoded image';img.src=imageURL
+    details.open=true
+    details.append(summary,img)
+    const a=make('a')
+    a.href=imageURL;a.download=(sig?'signature':'image')+'-'+c.width+'x'+c.height+'.'+kind
+    a.textContent='Download '+kind.toUpperCase()+(fits?'':' anyway')
+    if(fits)a.className='primary'
+    box.append(details,a);box.hidden=false;box.scrollIntoView({block:'nearest'})
+  }catch(e){$('imageError').textContent=e.message;$('imageError').scrollIntoView({block:'nearest'})}
+  finally{if(busy)lock(false);$('makeImage').textContent='Prepare image →'}
+}
+$('pickImage').onclick=$('replaceImage').onclick=()=>$('imageInput').click()
+$('imageInput').onchange=e=>{const f=e.target.files[0];e.target.value='';readImage(f)}
+$('imageWorkspace').ondragover=e=>{e.preventDefault();$('imageDrop').classList.add('over')}
+$('imageWorkspace').ondragleave=()=>$('imageDrop').classList.remove('over')
+$('imageWorkspace').ondrop=e=>{e.preventDefault();$('imageDrop').classList.remove('over');readImage(e.dataTransfer.files[0])}
+$('sampleImage').onclick=()=>setImage(exampleImage())
+$('clearImage').onclick=()=>setImage(null)
+$('turnImage').onclick=()=>{turn=(turn+90)%360;resetFrame()}
+$('resetCrop').onclick=()=>{turn=0;resetFrame()}
+$('makeImage').onclick=makePicture
+$('preset').onchange=()=>{
+  if($('preset').value!=='custom'){
+    const [w,h]=$('preset').value.split('x').map(Number)
+    $('iw').value=w;$('ih').value=h
+    $('framing').value=w>h?'fit':'crop'
+  }
+  resetFrame()
+}
+for(const id of ['iw','ih','mag','shiftX','shiftY','framing','format']){
+  $(id).oninput=()=>{
+    if(id==='iw'||id==='ih')$('preset').value='custom'
+    scheduleFrame()
+  }
+}
+for(const id of ['minKB','maxKB'])$(id).oninput=()=>{clearImageResult();$('imageError').textContent=''}
+function scheduleFrame(){
+  clearImageResult()
+  if(!paintID)paintID=requestAnimationFrame(()=>{paintID=0;draw()})
+}
+const photoSurface=$('imageCanvas')
+photoSurface.onpointerdown=e=>{
+  if(!framed||busy||pad())return
+  const r=photoSurface.getBoundingClientRect()
+  const scale=Math.min(r.width/frameOptions.w,r.height/frameOptions.h)
+  if(!scale)return
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId,w:frameOptions.w*scale,h:frameOptions.h*scale,ox:frameOptions.panX,oy:frameOptions.panY}
+  photoSurface.setPointerCapture(e.pointerId)
+}
+photoSurface.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId||!framed||busy)return
+  const clamp=v=>Math.round(100*Math.max(-1,Math.min(1,v)))
+  if(framed.dx>.01)$('shiftX').value=clamp(drag.ox+(e.clientX-drag.x)*frameOptions.w/drag.w/framed.dx)
+  if(framed.dy>.01)$('shiftY').value=clamp(drag.oy+(e.clientY-drag.y)*frameOptions.h/drag.h/framed.dy)
+  scheduleFrame()
+}
+photoSurface.onpointerup=photoSurface.onpointercancel=photoSurface.onlostpointercapture=()=>{drag=null}
+draw()
+
 const area=$('workspace')
 area.ondragover=e=>{e.preventDefault();$('drop').classList.add('over')}
 area.ondragleave=()=>$('drop').classList.remove('over')

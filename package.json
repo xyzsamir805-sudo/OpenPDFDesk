@@ -1,7 +1,16 @@
 {
   "name": "openpdfdesk",
-  "private": true, "version":"0.1.1",
-  "scripts":{"build":"node build.cjs","test":"node test.cjs"},
-  "dependencies":{"pdf-lib":"1.17.1","pdfjs-dist":"5.6.205"},
-  "devDependencies":{"@napi-rs/canvas":"0.1.100"}
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.cjs && node ui-test.cjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "5.6.205"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
 }

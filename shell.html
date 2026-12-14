@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Combine PDFs and images, reorder pages and check your upload limit in your browser with OpenPDFDesk. Your files stay on your device.">
+<meta name="description" content="Merge and split PDFs, export pages as images and resize photos or signatures to meet application form requirements. Your files stay on your device.">
 <meta name="theme-color" content="#faf9f6">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>OpenPDFDesk · Prepare a PDF for upload</title>
+<title>OpenPDFDesk · PDF tools and photo resizing</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23c63b26' d='M3 6 18 10V37L3 32ZM21 10 37 5V32L21 37Z'/%3E%3Cpath fill='%23202a36' d='M21 2 33 0V4L21 8Z'/%3E%3C/svg%3E">
 <style>
 :root{--paper:#faf9f6;--line:#dfdfdb;--ink:#202937;--quiet:#596372;--red:#bc3922;--tint:#fff0e9;--green:#12654e}
@@ -99,6 +99,99 @@ section,aside{padding:16px}.local{font-size:12px;gap:5px}header .row{height:62px
 @media(max-width:375px){
 .wrap{padding:0 11px}section,aside{padding:12px}.local svg{display:none}.brand{font-size:18px}#tools button{padding:5px 7px}dialog button{padding:6px 8px}
 }
+:root{--surface:#fff;--soft:#f6f6f4;--selected:#9f2e1a;--preview:#e8ebe9;--ok:#eaf7f0;--oktext:#105642;--warn:#fff1e5;--warntext:#892c14}
+html.dark{color-scheme:dark;--paper:#121820;--surface:#1c2430;--ink:#f2f4f9;--quiet:#b6c4d6;--line:#3a4859;--green:#8de1c6;--soft:#273242;--selected:#ffaf93;--tint:#48291f;--preview:#101720;--ok:#173a33;--oktext:#a3f0d6;--warn:#452b1c;--warntext:#ffd6ac}
+header,section,aside,button,a,input,select,dialog{background:var(--surface);border-color:var(--line)}
+button:hover:not(:disabled),a:hover{background:var(--soft);border-color:var(--quiet)}
+.brand span span{color:var(--selected)}
+.card,.kicker{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.card .row button:last-child,#demo{color:var(--selected)}
+#sheet{background:var(--preview)}
+#result,#status:not(:empty),#imageResult,.notice:not(:empty){background:var(--ok);color:var(--oktext)}
+#result.warn,#status.bad,#imageResult.warn,.notice.bad:not(:empty){background:var(--warn);color:var(--warntext)}
+html.dark #drop{background:radial-gradient(#405066 0.7px,transparent 1px) 0 0 / 19px 19px,#212b38;border-color:#6b7786}
+html.dark .brand svg path:nth-child(3){fill:var(--ink)}
+html.dark .primary{background:#ac321c;border-color:#e07158}
+html.dark .primary:hover:not(:disabled){background:#902410}
+#build:disabled,#makeImage:disabled{color:var(--quiet);background:var(--soft);border-color:var(--line);opacity:.75}
+#theme{padding:9px;width:42px;min-height:42px;border-radius:50%}
+#theme .sun,html.dark #theme .moon{display:none}
+html.dark #theme .sun{display:block}
+header .line{gap:19px}
+.modebar{display:flex;gap:8px;flex-wrap:wrap;padding-top:23px}
+.modebar button{font-size:14px;color:var(--quiet);padding:10px 16px;gap:9px}
+.modebar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.modebar svg,.pickIcon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.hero{padding:22px 0 23px}
+h1{font-size:clamp(29px,3.6vw,40px)}
+h2{font-size:18px}
+#unit{flex:none;min-width:84px}
+.full{width:100%}
+select.full{max-width:100%;text-overflow:ellipsis}
+label.check{font-size:14px}
+#drop.over,html.dark #drop.over,#imageDrop.over{border-color:var(--selected);background:var(--tint)}
+#drop{padding:43px 10px 34px}
+#tools{flex-wrap:wrap;justify-content:flex-end}
+input[type=range]{padding:0;height:25px;min-height:25px;accent-color:var(--red)}
+input::placeholder{color:var(--quiet);opacity:.82}
+#extras{margin-top:16px;padding:13px 0 0;border-top:1px solid var(--line)}
+#extras summary{font-weight:620;font-size:14px}
+#extras[open] summary{color:var(--selected)}
+#extras .hint,.under{font-size:13px;color:var(--quiet);margin-top:6px}
+#extras .check{margin-top:12px}
+#pdfSettings hr{margin:16px 0 0}
+.options button[aria-pressed=true],.switch button[aria-pressed=true]{color:var(--selected);border-color:#d98170;background:var(--tint)}
+.switch{display:flex;gap:6px}
+.switch button{flex:1;padding:8px 4px;min-height:41px;font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.grid2>div{min-width:0}
+#imageStage{container-type:size;display:flex;align-items:center;justify-content:center;min-height:276px;height:clamp(260px,38vh,400px);padding:24px;background:repeating-conic-gradient(var(--soft) 0 25%,var(--preview) 0 50%) 0/20px 20px;border:1px solid var(--line);border-radius:12px;margin:17px 0 11px}
+#imageCanvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 4px 18px #13233120;touch-action:none;cursor:grab;object-fit:contain}
+#imageCanvas:active{cursor:grabbing}
+@supports (width:1cqh){#imageCanvas{width:min(100%,max(1px,calc(100cqh * var(--imageRatio,1))))!important}}
+#imageDrop{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--soft);border-radius:14px;border:1.5px dashed var(--line);margin-top:20px;text-align:center;min-height:365px;padding:30px 12px}
+#imageDrop p{font-size:14px;max-width:360px;margin:5px 0 19px}
+#imageDrop h3{font-size:21px;letter-spacing:-.55px;margin:13px 0 0}
+#sampleImage{border:none;margin-top:8px;color:var(--selected);background:transparent;text-decoration:underline;text-underline-offset:4px}
+#imageTools button,#adjust button{font-size:13px;min-height:40px;padding:8px 11px}
+#adjust,#imageTools{flex-wrap:wrap}
+#imageMeta{overflow-wrap:anywhere;font-size:13px}
+#makeImage{margin-top:19px;min-height:48px;width:100%}
+#imageResult,.notice:not(:empty){margin-top:14px;padding:13px;border-radius:10px;overflow-wrap:anywhere;font-size:14px}
+#imageResult p{color:inherit;font-size:13px;margin-top:5px}
+#imageResult a{margin-top:10px}
+#imageResult img{display:block;margin:auto;max-width:100%;max-height:200px;object-fit:contain}
+#imageResult details,#result details{margin-top:10px}
+#imageResult summary,#result summary{font-size:13px;font-weight:600;padding:4px 0}
+#imageResult details a,#result details a{font-size:13px;overflow-wrap:anywhere;padding:8px}
+#result details a{justify-content:space-between;gap:10px}
+#result details small{flex-shrink:0;font-size:11px}
+.card small{line-height:1.55}
+.rangehint{font-size:13px;color:var(--green);margin:12px 0 0}
+#modeNote{margin-top:16px}
+#toolControls{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#imagePanel small{font-weight:400}
+#imageWorkspace label{margin-top:12px}
+#imagePanel .line{flex-wrap:wrap}
+@media(max-width:875px){
+.modebar{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:15px}
+.modebar button{padding:9px 7px;gap:7px;font-size:14px}
+.hero{padding:18px 0}
+.hero p{font-size:14px}
+#drop{padding:27px 8px 18px}
+#imageDrop{min-height:265px;padding:18px 8px}
+header .line{gap:10px}
+#imageStage{height:260px;min-height:200px}
+}
+@media(max-width:450px){
+.modebar button{font-size:13px;padding:8px 3px;gap:5px;letter-spacing:-.2px}
+.modebar svg{width:16px}
+#imageDrop h3{font-size:18px}
+#imageDrop p{font-size:13px}
+header .local svg{display:none}
+#theme{width:37px;min-height:37px;padding:7px}
+}
+@media(max-width:360px){.modebar svg,.local{display:none}.card .row{gap:1px}.card .row button{font-size:16px}.modebar button{font-size:12px}}
 </style>
 </head>
 <body>
@@ -108,11 +201,17 @@ section,aside{padding:16px}.local{font-size:12px;gap:5px}header .row{height:62px
     <path d="M21 3 33 0V4L21 7ZM7 2 18 5V7L7 4Z" fill="#202937"/>
     <path d="M7 15 14 17M7 21 14 23M25 17 33 15M25 23 30 21.7" fill="none" stroke="white" stroke-linecap="round" stroke-width="2"/>
   </svg><span>Open<span>PDF</span>Desk</span></div>
-  <div class="local"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v3"/></svg>Files stay local</div>
+  <div class="line"><div class="local"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v3"/></svg>Files stay local</div><button id="theme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewBox="0 0 24 24" class="pickIcon moon" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11z"/></svg><svg viewBox="0 0 24 24" class="pickIcon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></button></div>
 </div></header>
 <main class="wrap">
-<div class="hero"><h1>Prepare a PDF for upload</h1><p>Combine files, arrange pages and check the final size against your upload limit.</p></div>
-<div class="layout">
+<nav class="modebar" aria-label="Tools">
+  <button data-mode="pdf" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v6h5M10 13h5m-5 4h5"/></svg>Prepare PDF</button>
+  <button data-mode="photo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8.5" cy="10" r="2"/><path d="M5 16q3.5-6 7 0m2-6h5m-5 4h3"/></svg>Photo &amp; signature</button>
+  <button data-mode="split" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H3v16h6M15 4h6v16h-6M12 2v3m0 4v5m0 4v4"/></svg>Split PDF</button>
+  <button data-mode="images" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 6-5 4 3 4-5 4 4"/><circle cx="9" cy="8" r="1.5"/></svg>PDF to images</button>
+</nav>
+<div class="hero"><h1 id="headline">Prepare a PDF for upload</h1><p id="subtitle">Combine files, arrange pages and check the final size against your upload limit.</p></div>
+<div class="layout" id="pdfPanel">
 <section id="workspace" aria-labelledby="count">
   <div class="row">
     <div class="line"><span class="kicker">1</span><h2 id="count">Your files</h2></div>
@@ -141,19 +240,96 @@ section,aside{padding:16px}.local{font-size:12px;gap:5px}header .row{height:62px
 </section>
 <aside aria-labelledby="setup">
   <div class="line"><span class="kicker">2</span><h2 id="setup">Export settings</h2></div>
-  <label for="limit">Maximum file size</label>
+  <div id="pdfSettings"><label for="limit">Maximum file size</label>
   <div class="line"><input type="number" id="limit" min="0.001" step="any" value="500" inputmode="decimal"><select id="unit" aria-label="Size unit"><option>KB</option><option>MB</option></select></div>
   <div class="line options"><button data-kb="100">100 KB</button><button data-kb="200">200 KB</button><button data-kb="500">500 KB</button><button data-kb="1000">1 MB</button></div>
   <label for="max">Maximum pages <small>Optional</small></label><input id="max" type="number" min="1" placeholder="Up to 30" inputmode="numeric">
   <hr>
   <label class="check"><input type="checkbox" id="allow" aria-describedby="allowHint">Allow image compression</label><p class="hint" id="allowHint">Image conversion can soften small print.</p>
   <label class="check"><input type="checkbox" id="a4">Fit pages to A4 portrait</label><p class="hint">Centres each page without cropping and converts it to an image.</p>
+  <details id="extras">
+    <summary>Watermark &amp; page numbers</summary>
+    <label for="mark">Watermark text <small>Optional</small></label>
+    <input id="mark" maxlength="60" placeholder="e.g. DRAFT" autocomplete="off">
+    <p class="hint">Diagonal on every page. Use English letters, digits or basic punctuation.</p>
+    <label class="check"><input type="checkbox" id="numbers">Number pages at the bottom</label>
+    <p class="hint">Check the output for overlapping text before you download.</p>
+  </details>
+  </div>
+  <div id="batchSettings" hidden>
+    <label for="ranges" id="rangeTitle">Page ranges</label>
+    <input type="text" id="ranges" autocomplete="off" placeholder="e.g. 1-2, 3" aria-describedby="rangeHelp">
+    <p class="under" id="rangeHelp"></p>
+    <div id="rasterSettings" hidden>
+      <label for="exportType">Format</label><select class="full" id="exportType"><option value="jpg">JPG</option><option value="png">PNG</option></select>
+      <label for="edge">Long edge</label><select class="full" id="edge"><option value="1000">1,000 px</option><option value="1600" selected>1,600 px</option><option value="2200">2,200 px</option><option value="3000">3,000 px</option></select>
+      <label for="quality" id="jpgLabel" class="row">JPG quality <span id="qualityLabel">90%</span></label><input id="quality" type="range" min="15" max="100" value="90">
+    </div>
+    <p class="rangehint" id="rangeCount" aria-live="polite"></p>
+    <p class="hint" id="modeNote">Ranges follow the order on screen. PDF size limits, watermarks and numbering apply only in Prepare PDF.</p>
+  </div>
   <button class="primary" id="build" disabled><span id="buildLabel">Prepare PDF</span><span aria-hidden="true">→</span></button>
   <div id="feedback"></div><div id="result" aria-live="polite" hidden></div>
 </aside></div>
+<div class="layout" id="imagePanel" hidden>
+<section id="imageWorkspace" aria-labelledby="imageTitle">
+  <div id="toolControls">
+    <div class="line"><span class="kicker">1</span><h2 id="imageTitle">Your image</h2></div>
+    <div id="imageTools" class="line" hidden><button id="replaceImage">Replace</button><button id="clearImage">Clear</button></div>
+  </div>
+  <input id="imageInput" hidden type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png">
+  <div id="imageDrop">
+    <svg viewBox="0 0 158 100" width="140" aria-hidden="true">
+      <g transform="rotate(-9 80 50)"><rect x="16" y="12" width="121" height="72" rx="8" fill="#c0dfd9" stroke="#397664" stroke-width="2"/></g>
+      <rect x="25" y="16" width="121" height="75" rx="8" fill="#fff" stroke="#334153" stroke-width="2"/>
+      <rect x="34" y="26" width="43" height="54" rx="3" fill="#ffddbd"/>
+      <circle cx="55.5" cy="44" r="10" fill="#bf593e"/>
+      <path d="M39 74q0-17 16.5-17T72 74Z" fill="#bf593e"/>
+      <path d="M89 34h42M89 43h31M89 76h43" stroke="#afbac8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M88 69q20-28 14-9t10 1q-1 13 7 5l12-2" fill="none" stroke="#28594c" stroke-width="2"/>
+    </svg>
+    <h3>Add a photo or signature</h3><p>JPG or PNG · Up to 30 MB<br>Only the resized copy is downloaded.</p>
+    <button class="primary" id="pickImage">Choose image</button>
+    <button id="sampleImage">Try a sample</button>
+  </div>
+  <div id="editor" hidden>
+    <div id="imageStage"><canvas id="imageCanvas" role="img" aria-label="Resized image preview"></canvas></div>
+    <p id="imageMeta"></p>
+    <div class="row" id="adjust" style="margin-top:12px"><div class="line"><button id="turnImage">↻ Rotate</button><button id="resetCrop">Reset view</button></div><small id="frameHint"></small></div>
+    <div id="sliders">
+      <label class="row" for="mag">Zoom <span id="magValue">1.00×</span></label>
+      <input id="mag" type="range" min="100" max="400" value="100">
+      <div class="grid2"><div><label for="shiftX">Horizontal</label><input id="shiftX" type="range" min="-100" max="100" value="0"></div>
+      <div><label for="shiftY">Vertical</label><input id="shiftY" type="range" min="-100" max="100" value="0"></div></div>
+      <p class="hint">Drag the image or use the sliders to adjust the crop.</p>
+    </div>
+  </div>
+  <div id="imageError" class="notice bad" role="alert"></div>
+</section>
+<aside aria-labelledby="imageSettings">
+  <div class="line"><span class="kicker">2</span><h2 id="imageSettings">Image requirements</h2></div>
+  <label for="preset">Starting dimensions</label>
+  <select id="preset" class="full">
+    <option value="110x140">Photo · 110 × 140 px</option><option value="200x230">Photo · 200 × 230 px</option>
+    <option value="200x50">Signature · 200 × 50 px</option><option value="140x60">Signature · 140 × 60 px</option>
+    <option value="custom">Custom size</option>
+  </select>
+  <p class="under">Examples only. Check your form for the exact requirements.</p>
+  <div class="grid2"><div><label for="iw">Width (px)</label><input id="iw" type="number" value="110" min="1" max="5000" inputmode="numeric"></div>
+  <div><label for="ih">Height (px)</label><input id="ih" type="number" value="140" min="1" max="5000" inputmode="numeric"></div></div>
+  <label for="framing">Framing</label><select class="full" id="framing"><option value="crop">Crop to fill</option><option value="fit">Fit with white margins</option></select>
+  <label for="format">File format</label><select id="format" class="full"><option value="jpg">JPG · Adjustable quality</option><option value="png">PNG · Lossless</option></select>
+  <div class="grid2">
+    <div><label for="minKB">Min KB</label><input id="minKB" type="number" min="0" step="any" inputmode="decimal" placeholder="Optional"></div>
+    <div><label for="maxKB">Max KB</label><input id="maxKB" type="number" min="0.001" step="any" value="50" inputmode="decimal" placeholder="Optional"></div>
+  </div>
+  <p class="under" id="sizeHint">JPG quality adjusts to meet the maximum. Your image keeps the exact dimensions.</p>
+  <button id="makeImage" class="primary" disabled>Prepare image →</button>
+  <div id="imageResult" role="status" hidden></div>
+</aside></div>
 <footer>
-  <p>Use ordinary documents and scans. Avoid signed, password-protected or interactive files.</p>
-  <details><summary>About OpenPDFDesk · v0.1.1</summary><p>All processing runs in your browser. One KB is 1,000 bytes. The app checks the limits you enter. A website may have additional requirements. Always preview the file and check small text before you submit.</p></details>
+  <p>OpenPDFDesk v0.2.0 · Use ordinary documents and scans. Avoid signed, password-protected or interactive files.</p>
+  <details><summary>About OpenPDFDesk · v0.2.0</summary><p>All processing runs in your browser. One KB is 1,000 bytes. The app checks the limits you enter. A website may have additional requirements. Always preview the file and check small text before you submit.</p></details>
   <details><summary>Third-party licences</summary><pre><!--notices--></pre></details>
 </footer></main>
 <dialog id="modal" aria-labelledby="which"><div class="row"><strong id="which"></strong><button id="close">Close</button></div><div id="sheet"></div><div class="row" id="nav"><button id="prev">← Prev</button><button id="zoom">Zoom in</button><button id="next">Next →</button></div></dialog>

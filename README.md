@@ -1,55 +1,88 @@
-[![OpenPDFDesk • v0.1.1 • MIT licence](openpdfdesk-header.png)](https://xyzsamir805-sudo.github.io/OpenPDFDesk/)
+[![OpenPDFDesk • v0.2.0 • MIT licence](openpdfdesk-header.png)](https://xyzsamir805-sudo.github.io/OpenPDFDesk/)
 
-**[Open the app](https://xyzsamir805-sudo.github.io/OpenPDFDesk/)** · **[Download for offline use](https://github.com/xyzsamir805-sudo/OpenPDFDesk/releases/download/v0.1.1/index.html)** · [Release notes](https://github.com/xyzsamir805-sudo/OpenPDFDesk/releases/tag/v0.1.1) · [Report a problem](https://github.com/xyzsamir805-sudo/OpenPDFDesk/issues/new)
+**[Open the app](https://xyzsamir805-sudo.github.io/OpenPDFDesk/)** · [Download for offline use](https://github.com/xyzsamir805-sudo/OpenPDFDesk/raw/refs/heads/main/index.html) · [Releases](https://github.com/xyzsamir805-sudo/OpenPDFDesk/releases) · [Report a problem](https://github.com/xyzsamir805-sudo/OpenPDFDesk/issues/new)
 
 # OpenPDFDesk
 
-Need to submit several scans as one PDF under 500 KB? Combine your files, put the pages in order and check the exact size before you submit. Your browser processes the files on your device.
+Prepare documents for an online form. Combine scans into one PDF, resize a photo or signature, split a document or save a page as an image. Check the output before submitting it to the portal.
 
-## Try it with a sample
+Your files stay in your browser. You can try the tools with fictional samples, without an account or any personal documents.
 
-1. [Open OpenPDFDesk](https://xyzsamir805-sudo.github.io/OpenPDFDesk/) and choose **Try a sample**.
-2. Set **Maximum file size** to **500 KB** and select **Fit pages to A4 portrait**.
-3. Choose **Prepare PDF**. Check the final byte count and number of pages.
-4. Open **Preview output**, zoom in to check small print and select **Download PDF** when you're satisfied.
+## What's new in v0.2.0
 
-[![OpenPDFDesk showing three sample pages, A4 settings and a 282,699-byte PDF within a 500 KB limit](openpdfdesk-example.jpg)](openpdfdesk-example.jpg)
+- **Photo & signature** supports exact pixel dimensions, crop or fit, and file size checks.
+- **Split PDF** and **PDF to images** offer individual downloads and ZIP files.
+- **Prepare PDF** adds an optional watermark and page numbers.
+- The theme button switches between light and dark mode. The browser remembers your preference when local storage is available.
 
-*The built-in sample produced a three-page A4 PDF of about 283 KB in Chrome. The exact size can vary by browser and document.*
+## Try a photo or signature
 
-## Prepare your own files
+1. Choose **Photo & signature** and select **Try a sample** or **Choose image**.
+2. Enter the width and height from your form. The example photo sizes are 110 × 140 and 200 × 230 pixels. Signature examples are 200 × 50 and 140 × 60 pixels.
+3. Pick **Crop to fill** to zoom and reposition a photo. Choose **Fit with white margins** to keep an entire signature visible.
+4. Select JPG or PNG. Enter any minimum and maximum in KB. Clear a field to remove that limit.
+5. Select **Prepare image**. Inspect the encoded preview, dimensions and byte count before downloading.
+
+The presets are examples. Check the portal's current requirements. JPG quality adjusts to the maximum while keeping the requested dimensions. PNG size is checked after encoding. If the result falls outside the range, the app shows the difference. It never pads files to reach a minimum. Transparent areas are placed on white.
+
+## Prepare a PDF under a size limit
+
+1. Choose **Prepare PDF** and **Try a sample** to load three fictional pages.
+2. Set **Maximum file size** to **500 KB**. Select **Fit pages to A4 portrait** for consistent paper sizes. This converts the pages to images.
+3. Open **Watermark & page numbers** if needed. Try `DRAFT` and enable numbering.
+4. Choose **Prepare PDF**. Review the byte count, then use **Preview output** to check small print and the placement of any added text.
+5. Select **Download PDF** once the file meets your requirements.
+
+<details>
+<summary>See the original PDF workflow in v0.1.1</summary>
+
+[![Earlier interface showing three sample pages and an A4 PDF within a 500 KB limit](openpdfdesk-example.jpg)](openpdfdesk-example.jpg)
+
+The screenshot shows v0.1.1. Version 0.2.0 adds a tool menu and more export settings. File sizes vary with the document and browser.
+
+</details>
 
 | Goal | What to do |
 | --- | --- |
 | Combine PDFs and photos | Choose PDF, JPG or PNG files. Use **Add files** to include more. |
-| Extract a few pages | Remove unwanted pages with **×**. Use the arrows to reorder and **↻** to rotate. |
-| Keep text selectable | Leave both image conversion options off when working with text PDFs. |
-| Reduce file size | Set the limit and enable **Allow image compression**. The app tries progressively smaller images if needed. |
-| Make pages the same size | Select **Fit pages to A4 portrait**. This centres each page without cropping and converts it to an image. |
-| Check a page limit | Enter the maximum number of pages. If you have too many, remove pages before exporting. |
+| Change the page order | Use the left and right arrows. Rotate with ↻ or remove a page with ×. |
+| Preserve selectable text | Leave image compression and A4 conversion off for text PDFs. |
+| Reduce the file size | Set a maximum and enable **Allow image compression**. If needed, the app tries smaller images and reports whether the result fits. |
+| Check the page count | Enter **Maximum pages**. Remove surplus pages before exporting. |
+| Label pages | Enter up to 60 printable ASCII characters for a diagonal watermark or add bottom-centred page numbers. |
 
-**Limits** · Up to 30 MB per input file and 30 pages in total. One KB is 1,000 bytes. An over-limit warning means the result still exceeds your target. Try fewer pages if the portal allows separate uploads.
+## Split a document or export images
+
+The three PDF tools share the same page list. Ranges use the page order shown on screen. Each page may appear once. Unlisted pages are skipped.
+
+| Tool | Example input | Result with the three-page sample |
+| --- | --- | --- |
+| Split PDF | Leave blank | Three single-page PDFs |
+| Split PDF | `1-2, 3` | A two-page PDF and a single-page PDF |
+| PDF to images | `1, 3` | Images of the first and third pages |
+| PDF to images | Leave blank | One image per page |
+
+For images, select JPG or PNG and the long edge in pixels. JPG also has a quality control. Multiple results can be downloaded individually or together as a ZIP.
+
+Watermarks, numbering, A4 conversion and PDF size limits apply only to **Prepare PDF**. To split a watermarked PDF, download it first, clear the page list and open the downloaded copy.
 
 ## Work offline
 
-Download the **index.html** asset from the [v0.1.1 release](https://github.com/xyzsamir805-sudo/OpenPDFDesk/releases/tag/v0.1.1). Open the saved file in a current desktop browser. It includes the PDF libraries and works without an account, installation or internet connection.
+Save [index.html](https://github.com/xyzsamir805-sudo/OpenPDFDesk/raw/refs/heads/main/index.html) and open it in a current desktop browser. This single file contains the app and its PDF libraries. If your phone opens HTML files in a document viewer, use the [hosted app](https://xyzsamir805-sudo.github.io/OpenPDFDesk/) in your browser.
 
-## Before you submit
+## Limits and precautions
 
-- Keep your original files. Image conversion removes text selection and may blur fine print. Check names, numbers and stamps at full zoom.
-- Use ordinary scans and documents. Encrypted PDFs are unsupported. Editing may affect signatures, forms, links, annotations and accessibility information.
-- Some uncommon fonts and images may render incorrectly. Try fewer pages at a time on devices with limited memory.
-- Copied pages can retain embedded information. Page removal is unsuitable for secure redaction.
+- One KB is 1,000 bytes. Each input file can be up to 30 MB. The PDF workspace holds up to 30 pages. Combined output for a split or image batch is capped at 100 MB.
+- The photo tool accepts JPG and PNG up to 50 megapixels. Output is limited to 5,000 pixels per side and 12 megapixels in total. Try smaller batches or images on devices with limited memory.
+- Keep your originals. Rasterising a page removes text selection and may blur details. Check names, signatures and stamps at full zoom. There is no OCR.
+- Use ordinary documents and scans. Password-protected PDFs are unsupported. Editing may affect digital signatures, forms, links, annotations and accessibility information. Uncommon fonts or images may render incorrectly.
+- Copied pages can retain embedded information. Never rely on page removal or a watermark for secure redaction.
 
 ## Contribute
 
-[Open an issue](https://github.com/xyzsamir805-sudo/OpenPDFDesk/issues/new) with the browser, operating system, steps to reproduce, expected result and what happened. Use the built-in sample or a fictional document. Keep personal files out of public issues.
+[Open an issue](https://github.com/xyzsamir805-sudo/OpenPDFDesk/issues/new) with your browser, operating system, steps, expected result and actual result. Use the built-in sample or a fictional file. Keep private documents and personal details out of public reports.
 
-For a code change, fork the repository, make a branch and include a test that demonstrates the change. Describe how you verified the result in your pull request.
-
-### Build and test
-
-Use Node.js 24 and npm in the project folder.
+For code changes, fork the repository, create a branch and include a test with your pull request. Use Node.js 24 and npm in the project folder.
 
 ```sh
 npm install
@@ -57,16 +90,17 @@ npm run build
 npm test
 ```
 
-Edit the source files, then rebuild before publishing. The tests use synthetic documents.
+Edit the source files and rebuild before publishing. The automated tests use synthetic files and a simulated interface. Also try the two built-in samples in a real browser before making a release.
 
 | File | Purpose |
 | --- | --- |
-| `shell.html` | Layout, logo, styles and accessibility labels |
-| `app.js` | File selection, page controls, previews and download |
-| `engine.js` | PDF assembly, rendering, image conversion and sample data |
-| `build.cjs` | Generates the self-contained homepage and legacy redirect |
-| `test.cjs` | Checks the homepage, redirect, mixed imports, rotation, A4 and file-size limits |
-| `index.html` | Standalone application and GitHub Pages entry point |
+| `shell.html` | Layout, styles, logo and accessibility labels |
+| `app.js` | Controls, previews, file selection and downloads |
+| `engine.js` | PDF processing, page ranges, ZIP creation, image framing and encoding |
+| `build.cjs` | Bundles the standalone homepage, third-party notices and legacy redirect |
+| `test.cjs` | Checks the bundle, mixed imports, rotation, size limits, ranges and image geometry |
+| `ui-test.cjs` | Exercises the four workflows using a simulated interface and real PDF and canvas libraries |
+| `index.html` | Standalone app and GitHub Pages entry point |
 | `PDFStudio.html` | Redirect for older links |
 
 ## Licence
